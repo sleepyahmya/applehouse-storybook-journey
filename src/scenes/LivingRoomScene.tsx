@@ -99,7 +99,7 @@ export default function LivingRoomScene({ onLeave }: { onLeave: () => void }) {
           <path d="M540 560 V340 A150 150 0 0 1 840 340 V560Z" fill="var(--wood)" stroke="var(--wood-dark)" strokeWidth="8" />
           <path d="M560 545 V345 A130 130 0 0 1 820 345 V545Z" fill="url(#gardenSky)" />
           <path d="M560 470 Q690 430 820 470 V545 H560Z" fill="var(--hill-near)" />
-          {[[610, 455], [700, 440], [780, 460]].map(([x, y], i) => (
+          {([[610, 455], [700, 440], [780, 460]] as const).map(([x, y], i) => (
             <g key={i} className={`sway sway-slow ${i % 2 ? "sway-delay" : ""}`}>
               <rect x={x - 5} y={y} width="10" height="40" fill="var(--wood)" />
               <circle cx={x} cy={y - 18} r="32" fill="var(--forest)" />
@@ -173,7 +173,7 @@ export default function LivingRoomScene({ onLeave }: { onLeave: () => void }) {
           <path d="M1310 548 Q1300 500 1320 470 H1360 Q1380 500 1370 548Z" fill="var(--petal-white)" stroke="var(--wood)" strokeWidth="3" />
           <path d="M1318 490 H1362" stroke="var(--petal-pink)" strokeWidth="6" />
           <g className="sway sway-slow">
-            {[[-40, -80], [0, -110], [40, -85], [-20, -60], [25, -55], [-55, -45], [55, -45]].map(([dx, dy], i) => (
+            {([[-40, -80], [0, -110], [40, -85], [-20, -60], [25, -55], [-55, -45], [55, -45]] as const).map(([dx, dy], i) => (
               <g key={i}>
                 <path d={`M1340 470 Q${1340 + dx / 2} ${470 + dy / 2} ${1340 + dx} ${470 + dy}`} stroke="var(--forest)" strokeWidth="3" fill="none" />
                 <circle cx={1340 + dx} cy={470 + dy} r="16" fill={i % 3 === 0 ? "var(--apple)" : i % 3 === 1 ? "var(--petal-pink)" : "var(--petal-white)"} />
