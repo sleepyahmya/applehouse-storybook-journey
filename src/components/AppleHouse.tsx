@@ -33,7 +33,7 @@ export default function AppleHouse({ doorOpen, label, onHover, onEnter }: Props)
       {/* shine */}
       <path d="M560 420 C600 360 660 340 700 345 C640 380 600 430 585 500 C570 480 555 450 560 420Z" fill="var(--cream)" opacity="0.35" />
       {/* painted speckles */}
-      {[[620, 600], [980, 470], [1040, 640], [700, 760], [900, 780], [560, 700]].map(([x, y], i) => (
+      {([[620, 600], [980, 470], [1040, 640], [700, 760], [900, 780], [560, 700]] as const).map(([x, y], i) => (
         <ellipse key={i} cx={x} cy={y} rx="5" ry="3" fill="var(--gold)" opacity="0.5" />
       ))}
 
@@ -45,7 +45,7 @@ export default function AppleHouse({ doorOpen, label, onHover, onEnter }: Props)
       </g>
 
       {/* round windows */}
-      {[[620, 520], [980, 520]].map(([x, y], i) => (
+      {([[620, 520], [980, 520]] as const).map(([x, y], i) => (
         <g key={i}>
           <circle cx={x} cy={y} r="62" fill="var(--wood)" stroke="var(--wood-dark)" strokeWidth="6" />
           <circle className="window-glow" cx={x} cy={y} r="48" fill="url(#windowGlow)" />

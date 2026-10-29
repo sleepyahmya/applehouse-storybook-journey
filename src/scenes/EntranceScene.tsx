@@ -68,7 +68,7 @@ export default function EntranceScene({ onEnter }: { onEnter: () => void }) {
 
           {/* far hills and trees */}
           <path d="M0 640 Q300 520 600 610 T1200 590 T1600 600 V1000 H0Z" fill="var(--hill-far)" />
-          {[[150, 600], [330, 575], [1300, 585], [1480, 590]].map(([x, y], i) => (
+          {([[150, 600], [330, 575], [1300, 585], [1480, 590]] as const).map(([x, y], i) => (
             <g key={i} className={`sway sway-slow ${i % 2 ? "sway-delay" : ""}`}>
               <rect x={x - 8} y={y - 20} width="16" height="60" fill="var(--wood)" />
               <circle cx={x} cy={y - 50} r="50" fill="var(--forest)" />
@@ -83,7 +83,7 @@ export default function EntranceScene({ onEnter }: { onEnter: () => void }) {
           {/* ground + garden path */}
           <path d="M0 870 Q800 840 1600 870 V1000 H0Z" fill="var(--forest)" />
           <path d="M720 884 Q700 940 600 1000 H1000 Q900 940 880 884Z" fill="var(--parchment)" opacity="0.9" />
-          {[[760, 910], [835, 935], [740, 965], [870, 975]].map(([x, y], i) => (
+          {([[760, 910], [835, 935], [740, 965], [870, 975]] as const).map(([x, y], i) => (
             <ellipse key={i} cx={x} cy={y} rx="26" ry="9" fill="var(--border)" />
           ))}
 
@@ -99,7 +99,7 @@ export default function EntranceScene({ onEnter }: { onEnter: () => void }) {
           ].map(([x, y, c], i) => (
             <Flower key={i} x={x as number} y={y as number} color={c as string} delay={i % 2 === 0} scale={i > 5 ? 1.3 : 1} />
           ))}
-          {[[60, 900], [380, 910], [1240, 905], [1550, 900], [690, 990], [940, 990]].map(([x, y], i) => (
+          {([[60, 900], [380, 910], [1240, 905], [1550, 900], [690, 990], [940, 990]] as const).map(([x, y], i) => (
             <GrassTuft key={i} x={x} y={y} delay={i % 2 === 1} />
           ))}
         </svg>
