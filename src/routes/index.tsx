@@ -1,24 +1,26 @@
 import { createFileRoute } from "@tanstack/react-router";
+import { useState } from "react";
+import EntranceScene from "@/scenes/EntranceScene";
+import LivingRoomScene from "@/scenes/LivingRoomScene";
 
-// No head() here: the home route inherits title/description/og/twitter from
-// __root.tsx, and ships no og:image so serve-time hosting can inject the
-// project's social preview (explicit og:image or latest screenshot).
 export const Route = createFileRoute("/")({
+  head: () => ({
+    meta: [
+      { title: "Seiya's Apple Cottage — A Fairytale Portfolio" },
+      { name: "description", content: "Step inside a storybook apple house and explore Seiya's projects, interests and stories." },
+      { property: "og:title", content: "Seiya's Apple Cottage — A Fairytale Portfolio" },
+      { property: "og:description", content: "An interactive storybook portfolio set inside a magical apple house." },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary_large_image" },
+    ],
+  }),
   component: Index,
 });
 
-// IMPORTANT: Replace this placeholder. See ./README.md for routing conventions.
+// React state decides which scene is showing.
 function Index() {
-  return (
-    <div
-      className="flex min-h-screen items-center justify-center"
-      style={{ backgroundColor: "#fcfbf8" }}
-    >
-      <img
-        data-lovable-blank-page-placeholder="REMOVE_THIS"
-        src="https://cdn.gpteng.co/blank-app-v1.svg"
-        alt="Your app will live here!"
-      />
-    </div>
-  );
+  const [scene, setScene] = useState<"entrance" | "livingRoom">("entrance");
+
+  if (scene === "livingRoom") return <LivingRoomScene onLeave={() => setScene("entrance")} />;
+  return <EntranceScene onEnter={() => setScene("livingRoom")} />;
 }
