@@ -8,3 +8,6 @@
 > Commits you push to the connected branch sync back to Lovable and show up in
 > the editor, so keep the branch in a working state.
 <!-- LOVABLE:END -->
+
+- Keep portfolio destinations as local illustrated scenes reached through room objects; the scrapbook returns to the same room without re-entering the cottage.
+- Keep scrapbook images and captions in `src/data/galleryPhotos.ts` so placeholder illustrations can be replaced without changing the scene.

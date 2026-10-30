@@ -260,3 +260,67 @@
   animation: note-pop .45s cubic-bezier(.3,1.5,.5,1) both;
 }
 @keyframes note-pop { from { transform: scale(.8) rotate(-4deg); opacity: 0; } }
+
+/* ---------- Vintage photo scrapbook ---------- */
+:root {
+  --scrapbook-shadow: 0 18px 40px color-mix(in oklab, var(--wood-dark) 30%, transparent);
+  --photo-shadow: 0 5px 12px color-mix(in oklab, var(--wood-dark) 22%, transparent);
+}
+.scrapbook-scene {
+  min-height: 100svh; padding: 24px 28px 30px;
+  background: repeating-linear-gradient(0deg, transparent 0 90px, color-mix(in oklab, var(--wood-dark) 15%, transparent) 91px 93px), var(--forest-dark);
+}
+.scrapbook-heading { position: relative; max-width: 1100px; margin: 0 auto 25px; text-align: center; color: var(--cream); }
+.scrapbook-heading h1 { font-size: 42px; color: var(--cream); text-shadow: none; line-height: 1.2; }
+.scrapbook-eyebrow { font-size: 14px; text-transform: uppercase; margin-bottom: 8px; }
+.scrapbook-subtitle { margin-top: 8px; font-size: 20px; font-style: italic; }
+.scrapbook-back { position: absolute; left: 0; top: 0; color: var(--cream); font-family: var(--font-display); }
+.scrapbook-back:hover { background: var(--forest); color: var(--cream); }
+.scrapbook-book { max-width: 1000px; margin: auto; border: 9px solid var(--apple-dark); border-radius: 6px; box-shadow: var(--scrapbook-shadow); background: var(--parchment); }
+.scrapbook-spread { display: grid; grid-template-columns: 1fr 1fr; animation: scrapbook-turn .45s ease both; }
+.scrapbook-leaf { position: relative; padding: 28px 35px 22px; min-width: 0; background: repeating-radial-gradient(circle at 20% 30%, color-mix(in oklab, var(--wood) 4%, transparent) 0 1px, transparent 1px 4px), var(--cream); }
+.scrapbook-photo-leaf { background-color: var(--parchment); border-right: 1px solid var(--border); box-shadow: inset -15px 0 18px -18px var(--wood); }
+.scrapbook-journal-leaf { box-shadow: inset 15px 0 18px -18px var(--wood); display: flex; flex-direction: column; align-items: flex-start; }
+.scrapbook-chapter { display: flex; align-items: center; justify-content: space-between; font-style: italic; color: var(--forest); font-size: 22px; margin-bottom: 27px; }
+.scrapbook-photo { position: relative; display: flex; flex-direction: column; height: auto; width: 100%; gap: 0; padding: 12px 12px 18px; border-radius: 1px; background: var(--petal-white); color: var(--wood-dark); box-shadow: var(--photo-shadow); transform: rotate(-3deg); white-space: normal; }
+.scrapbook-photo:hover { background: var(--petal-white); color: var(--apple-dark); }
+.scrapbook-photo img { width: 100%; height: auto; aspect-ratio: 1; object-fit: cover; }
+.scrapbook-photo-caption { font-family: var(--font-display); font-size: 19px; line-height: 1.3; margin-top: 14px; }
+.scrapbook-tape { position: absolute; top: -13px; left: calc(50% - 45px); width: 90px; height: 28px; background: color-mix(in oklab, var(--gold) 50%, transparent); transform: rotate(7deg); border-inline: 2px dashed var(--parchment); }
+.scrapbook-photo .scrapbook-zoom { position: absolute; right: 20px; top: 20px; width: 24px; height: 24px; color: var(--cream); filter: drop-shadow(0 1px 2px var(--wood-dark)); }
+.scrapbook-placeholder { font-style: italic; font-size: 15px; color: var(--muted-foreground); margin-top: 24px; text-align: center; }
+.scrapbook-flower { color: var(--apple); margin-bottom: 18px; display: flex; gap: 8px; align-items: flex-end; }
+.scrapbook-flower svg:first-child { width: 44px; height: 44px; }
+.scrapbook-flower svg:last-child { color: var(--forest); width: 28px; height: 28px; }
+.scrapbook-journal-leaf .scrapbook-eyebrow { color: var(--forest); }
+.scrapbook-journal-leaf h2 { font-family: var(--font-display); color: var(--apple-dark); font-size: 32px; line-height: 1.15; margin-bottom: 18px; }
+.scrapbook-journal { font-size: 22px; line-height: 1.5; background: repeating-linear-gradient(transparent 0 32px, color-mix(in oklab, var(--wood) 14%, transparent) 32px 33px); }
+.scrapbook-journal p + p { margin-top: 16px; }
+.scrapbook-stamp { display: flex; align-items: center; gap: 8px; color: var(--apple-dark); border: 2px dashed var(--apple-dark); padding: 9px 12px; font-size: 12px; transform: rotate(-7deg); margin: 24px 0 14px; opacity: .8; }
+.scrapbook-signature { align-self: flex-end; font-style: italic; font-size: 23px; color: var(--forest); margin-top: auto; }
+.scrapbook-page-number { align-self: center; font-size: 16px; margin-top: 20px; color: var(--muted-foreground); }
+.scrapbook-controls { display: flex; align-items: center; justify-content: center; gap: 24px; color: var(--cream); margin-top: 23px; font-size: 19px; }
+.scrapbook-arrow { width: 52px; height: 42px; border-radius: 0; background: var(--apple); color: var(--cream); clip-path: polygon(0 0, 100% 0, 93% 50%, 100% 100%, 0 100%, 7% 50%); }
+.scrapbook-arrow:hover { background: var(--apple-dark); color: var(--cream); }
+.scrapbook-lightbox-overlay { position: fixed; inset: 0; background: color-mix(in oklab, var(--wood-dark) 85%, transparent); z-index: 60; }
+.scrapbook-lightbox { position: fixed; z-index: 61; left: 50%; top: 50%; transform: translate(-50%, -50%); background: var(--petal-white); padding: 14px; width: min(85vw, 76svh, 800px); box-shadow: var(--scrapbook-shadow); }
+.scrapbook-lightbox img { width: 100%; height: auto; aspect-ratio: 1; object-fit: contain; }
+.scrapbook-lightbox p { font-family: var(--font-display); text-align: center; margin-top: 12px; font-size: 20px; }
+.scrapbook-close { position: absolute; top: 20px; right: 20px; }
+@keyframes scrapbook-turn { from { opacity: .3; transform: perspective(1400px) rotateY(-6deg); } to { opacity: 1; transform: none; } }
+@media (max-width: 950px) {
+  .scrapbook-back { position: static; margin-bottom: 12px; }
+  .scrapbook-leaf { padding: 24px; }
+  .scrapbook-journal-leaf h2 { font-size: 28px; }
+  .scrapbook-journal { font-size: 20px; }
+}
+@media (max-width: 600px) {
+  .scrapbook-scene { padding: 16px 16px 24px; }
+  .scrapbook-heading h1 { font-size: 32px; }
+  .scrapbook-subtitle { font-size: 18px; }
+  .scrapbook-spread { grid-template-columns: 1fr; }
+  .scrapbook-photo-leaf { border-right: 0; border-bottom: 1px solid var(--border); }
+  .scrapbook-journal-leaf { box-shadow: none; }
+  .scrapbook-book { border-width: 6px; }
+  .scrapbook-photo { max-width: 340px; margin-inline: auto; }
+}
