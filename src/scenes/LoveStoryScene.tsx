@@ -1,0 +1,13 @@
+import { useState } from "react";
+import { Heart, Mail, Flower2, Camera } from "lucide-react";
+import ChapterHeader from "@/components/ChapterHeader";
+import StoryNote from "@/components/StoryNote";
+import { Button } from "@/components/ui/button";
+import { loveStory } from "@/data/chapters";
+import picnic from "@/assets/scrapbook-picnic.jpg";
+
+export default function LoveStoryScene({ onBack }: { onBack: () => void }) {
+  const [letter, setLetter] = useState(false);
+  const [photo, setPhoto] = useState(false);
+  return <main className="love-chapter scene-enter"><ChapterHeader title={`${loveStory.names[0]} & ${loveStory.names[1]}`} subtitle="A little love story, tucked away in the cottage" onBack={onBack} /><div className="love-anniversary"><Flower2 aria-hidden="true" /><p>Our anniversary<strong>{loveStory.anniversary}</strong></p><Heart aria-hidden="true" /></div><div className="love-pages"><section className="love-timeline"><p className="chapter-eyebrow">Our story</p><h2>Once upon a little hello…</h2><ol>{loveStory.timeline.map((entry) => <li key={entry.title}><Heart aria-hidden="true" /><div><span>{entry.date}</span><h3>{entry.title}</h3><p>{entry.description}</p></div></li>)}</ol><p className="sample-label">Timeline notes are placeholders</p></section><section className="love-keepsakes"><Button variant="ghost" className="love-photo" onClick={() => setPhoto(true)} aria-label="Open our photo keepsake"><img src={picnic} alt="Illustrated picnic placeholder for a shared memory" width={1024} height={1024} loading="lazy" /><span><Camera size={16} /> A moment for our album</span></Button><p className="sample-label">Illustrated placeholder · personal photo to add</p><Button variant="ghost" className="love-envelope" onClick={() => setLetter(true)}><Mail aria-hidden="true" /><span>A letter for you</span><Heart aria-hidden="true" /></Button></section></div>{letter && <StoryNote title="To my favorite person" onClose={() => setLetter(false)} closeLabel="Keep this letter"><p className="love-letter">{loveStory.letter}</p><p className="sample-label">Sample love letter</p></StoryNote>}{photo && <StoryNote title="A moment for our album" onClose={() => setPhoto(false)}><img className="love-note-photo" src={picnic} alt="Watercolor picnic in an orchard, placeholder picture" width={1024} height={1024} /><p className="sample-label">A place for Princess and Dodong’s photo</p></StoryNote>}</main>;
+}

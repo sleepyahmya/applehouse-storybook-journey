@@ -1,22 +1,8 @@
-import { useEffect, type ReactNode } from "react";
+import type { ReactNode } from "react";
+import * as Dialog from "@radix-ui/react-dialog";
+import { Button } from "@/components/ui/button";
 
 // A parchment note that pops up over the scene. Press Escape or the button to close.
-export default function StoryNote({ title, onClose, children }: { title: string; onClose: () => void; children: ReactNode }) {
-  useEffect(() => {
-    const onKey = (e: KeyboardEvent) => e.key === "Escape" && onClose();
-    window.addEventListener("keydown", onKey);
-    return () => window.removeEventListener("keydown", onKey);
-  }, [onClose]);
-
-  return (
-    <div className="note-backdrop" onClick={onClose}>
-      <div role="dialog" aria-modal="true" aria-label={title} className="story-note" onClick={(e) => e.stopPropagation()}>
-        <h2 className="title-banner text-3xl md:text-4xl">{title}</h2>
-        <div className="mt-4 text-lg md:text-xl">{children}</div>
-        <button autoFocus className="storybook-button mt-6 text-lg" onClick={onClose}>
-          Back to the room
-        </button>
-      </div>
-    </div>
-  );
+export default function StoryNote({ title, onClose, children, closeLabel = "Close note" }: { title: string; onClose: () => void; children: ReactNode; closeLabel?: string }) {
+  return <Dialog.Root open onOpenChange={(open) => { if (!open) onClose(); }}><Dialog.Portal><Dialog.Overlay className="note-backdrop" /><Dialog.Content aria-describedby={undefined} className="story-note accessible-note"><Dialog.Title className="title-banner text-3xl md:text-4xl">{title}</Dialog.Title><div className="mt-4 text-lg md:text-xl">{children}</div><Dialog.Close asChild><Button className="storybook-button mt-6 text-lg">{closeLabel}</Button></Dialog.Close></Dialog.Content></Dialog.Portal></Dialog.Root>;
 }
