@@ -2,6 +2,7 @@ import { useState } from "react";
 import Hotspot from "@/components/Hotspot";
 import StoryNote from "@/components/StoryNote";
 import Particles from "@/components/Particles";
+import ScrapbookScene from "@/scenes/ScrapbookScene";
 import { roomObjects, type RoomObjectId } from "@/data/roomObjects";
 
 export default function LivingRoomScene({ onLeave }: { onLeave: () => void }) {
@@ -12,6 +13,8 @@ export default function LivingRoomScene({ onLeave }: { onLeave: () => void }) {
     if (id === "door") onLeave();
     else setOpened(id);
   }
+
+  if (opened === "photos") return <ScrapbookScene onBack={() => setOpened(null)} />;
 
   return (
     <main className="scene room-scene scene-enter">
